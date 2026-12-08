@@ -9,6 +9,7 @@ import { Employee } from '../../entities/employee.entity';
 import { EmailService } from '../email-settings/email.service';
 import { GymSettingsService } from '../gym-settings/gym-settings.service';
 import { AttendancesService } from '../attendances/attendances.service';
+import { CloudVisorService } from '../cloud-visor/cloud-visor.service';
 
 @Injectable()
 export class AuthService {
@@ -24,6 +25,7 @@ export class AuthService {
     private gymSettingsService: GymSettingsService,
     private attendancesService: AttendancesService,
     private dataSource: DataSource,
+    private cloudVisorService: CloudVisorService,
   ) {}
 
   async register(email: string, password: string, firstName: string, lastName: string, phone: string) {
@@ -101,6 +103,9 @@ export class AuthService {
     }
 
     await this.registerEmployeeLoginAttendance(user);
+
+    // Sincronizar credenciales del personal hacia Firebase Auth (Visor Web) sin bloquear el login local
+    void this.cloudVisorService.syncStaffUserAuth(user, password);
 
     return this.generateToken(user);
   }

@@ -61,3 +61,5 @@ dowtown.mdb
 .wwebjs_cache/
 pdf-cache/
 .puppeteer/
+
+firebase-service-account.json

@@ -50,6 +50,7 @@ import { OutboxModule } from './modules/outbox/outbox.module';
 
 import { AuthModule } from './modules/auth/auth.module';
 import { AccountingModule } from './modules/accounting/accounting.module';
+import { CloudVisorModule } from './modules/cloud-visor/cloud-visor.module';
 import { EmailSettingsModule } from './modules/email-settings/email-settings.module';
 import { ProductsModule } from './modules/products/products.module';
 import { EquipmentModule } from './modules/equipment/equipment.module';
@@ -165,6 +166,7 @@ import { LoggerMiddleware } from './common/middleware';
     WhatsappSettingsModule,
     AccountingModule,
     OutboxModule,
+    CloudVisorModule,
   ],
   controllers: [AppController],
   providers: [

@@ -90,16 +90,21 @@ export class GymSettingsService {
     this.logger.log(`[UPDATE] Received updateDto with fields: ${Object.keys(updateDto).join(', ')}`);
     const settings = await this.getSettings();
     
-    // Convertir base64 a Buffer si viene logoImage
+    // Convertir base64 a Buffer si viene logoImage (o limpiar si viene vacío/null)
     const updateData: any = { ...updateDto };
-    if (updateDto.logoImage) {
-      try {
-        // El base64 viene como string, convertir a Buffer
-        updateData.logoImage = Buffer.from(updateDto.logoImage, 'base64');
-        this.logger.log(`[UPDATE] Logo image convertido: ${updateData.logoImage.length} bytes`);
-      } catch (error) {
-        this.logger.error(`[UPDATE] Error convertiendo logoImage: ${error.message}`);
-        delete updateData.logoImage;
+    if (updateDto.logoImage !== undefined) {
+      if (updateDto.logoImage === null || String(updateDto.logoImage).trim() === '') {
+        updateData.logoImage = null;
+        this.logger.log('[UPDATE] Logo image eliminado');
+      } else {
+        try {
+          const cleanBase64 = String(updateDto.logoImage).replace(/^data:image\/[a-zA-Z0-9+.-]+;base64,/, '');
+          updateData.logoImage = Buffer.from(cleanBase64, 'base64');
+          this.logger.log(`[UPDATE] Logo image convertido: ${updateData.logoImage.length} bytes`);
+        } catch (error) {
+          this.logger.error(`[UPDATE] Error convertiendo logoImage: ${error.message}`);
+          delete updateData.logoImage;
+        }
       }
     }
 
